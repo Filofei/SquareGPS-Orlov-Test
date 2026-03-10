@@ -1,0 +1,31 @@
+//
+//  PersistenceController.swift
+//  SquareGPS-Orlov-Test
+//
+//  Created by Roman on 10. 3. 2026..
+//
+
+import CoreData
+
+final class PersistenceController {
+	static let shared = PersistenceController()
+
+	let container: NSPersistentContainer
+
+	init(inMemory: Bool = false) {
+		container = NSPersistentContainer(name: "SquareGPSDataModel")
+
+		if inMemory {
+			container.persistentStoreDescriptions.first?.url = URL(fileURLWithPath: "/dev/null")
+		}
+
+		container.loadPersistentStores { _, error in
+			if let error = error as NSError? {
+				fatalError("Unresolved error \(error), \(error.userInfo)")
+			}
+		}
+
+		container.viewContext.automaticallyMergesChangesFromParent = true
+		container.viewContext.mergePolicy = NSMergeByPropertyObjectTrumpMergePolicy
+	}
+}

@@ -14,8 +14,11 @@ struct SquareGPS_Orlov_TestApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environment(\.managedObjectContext, persistenceController.container.viewContext)
+            MainView(context: persistenceController.container.viewContext)
+				.environment(
+					\.managedObjectContext,
+					 persistenceController.container.viewContext
+				)
         }
     }
 }
